@@ -8,10 +8,12 @@ import { Benefits } from '../components/sections/Benefits';
 import { Statistics } from '../components/sections/Statistics';
 import { SocialProof } from '../components/sections/SocialProof';
 import { FAQ } from '../components/sections/FAQ';
-import { Megaphone, ShoppingBag, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import heroBg from '../assets/images/hero-bg.png';
 import serviceDesign from '../assets/images/service-design.png';
 import servicePrint from '../assets/images/service-print.png';
+import serviceMarketing from '../assets/images/service-marketing.png';
+import serviceShop from '../assets/images/service-shop.png';
 
 export const HomePage: React.FC = () => {
     const heroRef = useRef(null);
@@ -158,7 +160,7 @@ export const HomePage: React.FC = () => {
                             <ServiceCard
                                 title="Marketing"
                                 description="Tvorba webstránok, správa sociálnych sietí, online kampane a e-mail marketing."
-                                icon={Megaphone}
+                                imageSrc={serviceMarketing}
                                 link="/sluzby#marketing"
                                 color="blue"
                             />
@@ -173,7 +175,7 @@ export const HomePage: React.FC = () => {
                             <ServiceCard
                                 title="Obchod"
                                 description="Nálepky, textil, kalendáre, diáre, písacie potreby a reklamné predmety."
-                                icon={ShoppingBag}
+                                imageSrc={serviceShop}
                                 link="/obchod"
                                 color="violet"
                             />
