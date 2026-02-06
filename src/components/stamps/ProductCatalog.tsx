@@ -1,6 +1,21 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 
+// Trodat images
+import trodat4910 from '../../assets/images/stamps/trodat/printy-4910.png';
+import trodat4911 from '../../assets/images/stamps/trodat/printy-4911.png';
+import trodat4912 from '../../assets/images/stamps/trodat/printy-4912.png';
+import trodat4913 from '../../assets/images/stamps/trodat/printy-4913.png';
+import trodat9411 from '../../assets/images/stamps/trodat/mobile-9411.png';
+import trodat9412 from '../../assets/images/stamps/trodat/mobile-9412.png';
+
+// Modico images
+import modico2 from '../../assets/images/stamps/modico/modico-2.png';
+import modico3 from '../../assets/images/stamps/modico/modico-3.png';
+import modico4 from '../../assets/images/stamps/modico/modico-4.png';
+import modico6 from '../../assets/images/stamps/modico/modico-6.png';
+import modicoP1 from '../../assets/images/stamps/modico/modico-p1.png';
+
 interface StampProduct {
     id: string;
     name: string;
@@ -20,6 +35,7 @@ const products: StampProduct[] = [
         size: '26×9mm',
         brand: 'trodat',
         category: 'office',
+        image: trodat4910,
         colors: ['#000000', '#0000FF', '#FF0000', '#00FF00', '#800080', '#FFFFFF'],
         tag: 'bestseller'
     },
@@ -29,6 +45,7 @@ const products: StampProduct[] = [
         size: '38×14mm',
         brand: 'trodat',
         category: 'office',
+        image: trodat4911,
         colors: ['#000000', '#0000FF', '#FF0000', '#00FF00', '#800080', '#FFFFFF']
     },
     {
@@ -37,6 +54,7 @@ const products: StampProduct[] = [
         size: '47×18mm',
         brand: 'trodat',
         category: 'office',
+        image: trodat4912,
         colors: ['#000000', '#0000FF', '#FF0000', '#00FF00', '#800080', '#FFFFFF'],
         tag: 'bestseller'
     },
@@ -46,6 +64,7 @@ const products: StampProduct[] = [
         size: '58×22mm',
         brand: 'trodat',
         category: 'office',
+        image: trodat4913,
         colors: ['#000000', '#0000FF', '#FF0000', '#00FF00', '#800080', '#FFFFFF']
     },
     {
@@ -54,6 +73,7 @@ const products: StampProduct[] = [
         size: '38×14mm',
         brand: 'trodat',
         category: 'pocket',
+        image: trodat9411,
         colors: ['#000000', '#0000FF', '#FF0000']
     },
     {
@@ -62,6 +82,7 @@ const products: StampProduct[] = [
         size: '47×18mm',
         brand: 'trodat',
         category: 'pocket',
+        image: trodat9412,
         colors: ['#000000', '#0000FF', '#FF0000']
     },
     // Modico products
@@ -71,6 +92,7 @@ const products: StampProduct[] = [
         size: '42×15mm',
         brand: 'modico',
         category: 'office',
+        image: modico2,
         colors: ['#000000', '#0000FF', '#FF0000'],
         tag: 'new'
     },
@@ -80,6 +102,7 @@ const products: StampProduct[] = [
         size: '49×18mm',
         brand: 'modico',
         category: 'office',
+        image: modico3,
         colors: ['#000000', '#0000FF', '#FF0000']
     },
     {
@@ -88,6 +111,7 @@ const products: StampProduct[] = [
         size: '56×20mm',
         brand: 'modico',
         category: 'office',
+        image: modico4,
         colors: ['#000000', '#0000FF', '#FF0000'],
         tag: 'bestseller'
     },
@@ -97,6 +121,7 @@ const products: StampProduct[] = [
         size: '58×22mm',
         brand: 'modico',
         category: 'office',
+        image: modico6,
         colors: ['#000000', '#0000FF', '#FF0000']
     },
     {
@@ -105,6 +130,7 @@ const products: StampProduct[] = [
         size: '37×14mm',
         brand: 'modico',
         category: 'pocket',
+        image: modicoP1,
         colors: ['#000000', '#0000FF', '#FF0000']
     }
 ];
@@ -132,24 +158,33 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             exit={{ opacity: 0, scale: 0.9 }}
             className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300"
         >
-            <div className={`h-48 bg-gradient-to-br ${brandColors[product.brand]} p-6 flex items-center justify-center relative`}>
+            <div className="h-56 bg-white p-6 flex items-center justify-center relative border-b border-gray-100">
                 {product.tag && (
                     <span className={`absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold ${tagColors[product.tag]} capitalize`}>
                         {product.tag === 'bestseller' ? 'Top predaj' : product.tag === 'new' ? 'Novinka' : 'Eko'}
                     </span>
                 )}
-                <div className="text-white text-center">
-                    <div className="w-24 h-24 mx-auto bg-white/20 rounded-lg flex items-center justify-center mb-2">
-                        <svg className="w-16 h-16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                {product.image ? (
+                    <img
+                        src={product.image}
+                        alt={product.name}
+                        className="h-full w-full object-contain"
+                    />
+                ) : (
+                    <div className={`bg-gradient-to-br ${brandColors[product.brand]} w-24 h-24 rounded-lg flex items-center justify-center`}>
+                        <svg className="w-16 h-16 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <rect x="4" y="8" width="16" height="10" rx="2" strokeWidth="1.5" />
                             <path d="M8 8V6C8 4.89543 8.89543 4 10 4H14C15.1046 4 16 4.89543 16 6V8" strokeWidth="1.5" />
                         </svg>
                     </div>
-                    <div className="text-xs opacity-80 font-medium">{product.brand.toUpperCase()}</div>
-                </div>
+                )}
             </div>
 
             <div className="p-5">
+                <div className={`inline-block px-2 py-0.5 rounded text-xs font-bold mb-2 ${product.brand === 'trodat' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'
+                    }`}>
+                    {product.brand.toUpperCase()}
+                </div>
                 <h3 className="font-bold text-lg text-gray-900 mb-1">{product.name}</h3>
                 <p className="text-sm text-gray-600 mb-4">{product.size}</p>
 
@@ -199,8 +234,8 @@ export const ProductCatalog: React.FC = () => {
                         <button
                             onClick={() => setSelectedBrand('all')}
                             className={`px-6 py-2 rounded-lg font-medium transition-all ${selectedBrand === 'all'
-                                    ? 'bg-gray-900 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                ? 'bg-gray-900 text-white'
+                                : 'text-gray-600 hover:bg-gray-100'
                                 }`}
                         >
                             Všetky značky
@@ -208,8 +243,8 @@ export const ProductCatalog: React.FC = () => {
                         <button
                             onClick={() => setSelectedBrand('trodat')}
                             className={`px-6 py-2 rounded-lg font-medium transition-all ${selectedBrand === 'trodat'
-                                    ? 'bg-red-600 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                ? 'bg-red-600 text-white'
+                                : 'text-gray-600 hover:bg-gray-100'
                                 }`}
                         >
                             Trodat
@@ -217,8 +252,8 @@ export const ProductCatalog: React.FC = () => {
                         <button
                             onClick={() => setSelectedBrand('modico')}
                             className={`px-6 py-2 rounded-lg font-medium transition-all ${selectedBrand === 'modico'
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                ? 'bg-blue-600 text-white'
+                                : 'text-gray-600 hover:bg-gray-100'
                                 }`}
                         >
                             Modico
@@ -229,8 +264,8 @@ export const ProductCatalog: React.FC = () => {
                         <button
                             onClick={() => setSelectedCategory('all')}
                             className={`px-6 py-2 rounded-lg font-medium transition-all ${selectedCategory === 'all'
-                                    ? 'bg-gray-900 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                ? 'bg-gray-900 text-white'
+                                : 'text-gray-600 hover:bg-gray-100'
                                 }`}
                         >
                             Všetky
@@ -238,8 +273,8 @@ export const ProductCatalog: React.FC = () => {
                         <button
                             onClick={() => setSelectedCategory('office')}
                             className={`px-6 py-2 rounded-lg font-medium transition-all ${selectedCategory === 'office'
-                                    ? 'bg-gray-900 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                ? 'bg-gray-900 text-white'
+                                : 'text-gray-600 hover:bg-gray-100'
                                 }`}
                         >
                             Kancelárske
@@ -247,8 +282,8 @@ export const ProductCatalog: React.FC = () => {
                         <button
                             onClick={() => setSelectedCategory('pocket')}
                             className={`px-6 py-2 rounded-lg font-medium transition-all ${selectedCategory === 'pocket'
-                                    ? 'bg-gray-900 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                ? 'bg-gray-900 text-white'
+                                : 'text-gray-600 hover:bg-gray-100'
                                 }`}
                         >
                             Vreckové
