@@ -4,6 +4,9 @@ import { ServiceFeatures } from '../../components/service/ServiceFeatures';
 import { PricingTable } from '../../components/service/PricingTable';
 import { ProcessSteps } from '../../components/service/ProcessSteps';
 import { Button } from '../../components/ui/Button';
+import { TechnologyComparison } from '../../components/stamps/TechnologyComparison';
+import { ProductCatalog } from '../../components/stamps/ProductCatalog';
+import { StampsFAQ } from '../../components/stamps/StampsFAQ';
 import { Stamp, Zap, Award, Clock, Palette, CheckCircle2 } from 'lucide-react';
 
 export const VyrobaPeciatok = () => {
@@ -33,31 +36,11 @@ export const VyrobaPeciatok = () => {
             <ServiceHero title="Výroba pečiatok" subtitle="TLAČ" description="Pečiatky na mieru - rýchlo, kvalitne, presne podľa vašich predstáv" gradientFrom="from-blaze-orange" gradientTo="to-orange-600" icon={Stamp} />
             <ServiceFeatures features={features} />
 
-            {/* Typy pečiatok */}
-            <section className="py-24 bg-neutral-50">
-                <div className="container mx-auto px-6">
-                    <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-                        <h2 className="font-black text-4xl md:text-6xl tracking-tight mb-4">Typy pečiatok</h2>
-                        <p className="text-xl text-neutral-600 max-w-2xl mx-auto">Vyrobíme akýkoľvek typ pečiatky</p>
-                    </motion.div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                        {[
-                            { name: 'Automatické pečiatky', desc: 'Samofarbiacie, bez podušky', price: '15€ - 30€' },
-                            { name: 'Drevené pečiatky', desc: 'Klasické s poduškou', price: '8€ - 18€' },
-                            { name: 'Kovové pečiatky', desc: 'Prémiová kvalita', price: '25€ - 45€' },
-                            { name: 'Datumovky', desc: 'S nastaviteľným dátumom', price: '20€' },
-                            { name: 'Číslovačky', desc: 'Pre číslovanie dokumentov', price: '22€' },
-                            { name: 'Okrúhle pečiatky', desc: 'Ø 20-50mm s logom', price: '12€ - 25€' },
-                        ].map((type, i) => (
-                            <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="bg-white p-6 border-2 border-neutral-100 hover:border-blaze-orange transition-colors">
-                                <h3 className="font-bold text-xl mb-2">{type.name}</h3>
-                                <p className="text-neutral-600 mb-4">{type.desc}</p>
-                                <p className="text-2xl font-black text-blaze-orange">{type.price}</p>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+            {/* Technology Comparison - Trodat vs Modico */}
+            <TechnologyComparison />
+
+            {/* Product Catalog with filters */}
+            <ProductCatalog />
 
             <section id="cennik" className="py-24 bg-white scroll-mt-20">
                 <div className="container mx-auto px-6">
@@ -85,6 +68,9 @@ export const VyrobaPeciatok = () => {
                     </div>
                 </div>
             </section>
+
+            {/* FAQ Section */}
+            <StampsFAQ />
 
             <section className="py-24 bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 text-white">
                 <div className="container mx-auto px-6 text-center">
