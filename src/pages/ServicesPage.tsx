@@ -18,6 +18,11 @@ import {
     Mail,
     CheckCircle2,
     Sparkles,
+    Stamp,
+    Cpu,
+    Zap,
+    Scissors,
+    PaintBucket,
 } from 'lucide-react';
 
 interface ServiceItemProps {
@@ -288,10 +293,10 @@ export const ServicesPage: React.FC = () => {
                             title="Firemné Tlačoviny"
                             description="Reprezentatívne tlačoviny, ktoré budujú dôveru a profesionalitu."
                             benefits={[
-                                'Vizitky (jednostranné/obojstranné)',
+                                'Vizitky',
+                                'Katalógy, brožúry a letáky',
                                 'Hlavičkové papiere a obálky',
-                                'Prezentačné zložky',
-                                'Bloky a formuláre',
+                                'Zápisníky, formuláre a zakladače',
                             ]}
                             color="from-blaze-orange to-orange-600"
                             delay={0.1}
@@ -356,6 +361,21 @@ export const ServicesPage: React.FC = () => {
                             color="from-blaze-orange to-orange-600"
                             delay={0.5}
                             link="/sluzby/reklamne-tabule"
+                        />
+
+                        <ServiceItem
+                            icon={Stamp}
+                            title="Výroba Pečiatok"
+                            description="Profesionálne pečiatky Trodat a Modico pre vašu firmu."
+                            benefits={[
+                                'Mechanické pečiatky Trodat',
+                                'Flash technológia Modico',
+                                'Expresná výroba',
+                                'Vreckové a dátumové pečiatky',
+                            ]}
+                            color="from-blaze-orange to-orange-600"
+                            delay={0.6}
+                            link="/sluzby/vyroba-peciatok"
                         />
                     </div>
                 </div>
@@ -447,6 +467,92 @@ export const ServicesPage: React.FC = () => {
                 </div>
             </section>
 
+            {/* Technologies Section */}
+            <section id="technologie" className="py-24 bg-white scroll-mt-20">
+                <div className="container mx-auto px-6">
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6 }}
+                        className="text-center mb-16"
+                    >
+                        <div className="inline-flex items-center gap-3 bg-gradient-to-r from-violet-600 to-indigo-600 text-white px-6 py-2 rounded-full mb-4 font-bold">
+                            <Cpu size={24} />
+                            <span>TECHNOLÓGIE</span>
+                        </div>
+                        <h2 className="font-black text-4xl md:text-6xl tracking-tight mb-4">
+                            Naše technológie
+                        </h2>
+                        <p className="text-xl text-neutral-600 max-w-2xl mx-auto">
+                            Disponujeme moderným strojovým parkom pre dosiahnutie najvyššej kvality.
+                        </p>
+                    </motion.div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                        <ServiceItem
+                            icon={Cpu}
+                            title="Digitálna Tlač"
+                            description="Priama tlač na textil, banery a doskové materiály s výhodou rýchlosti a kvality bez nutnosti šablón."
+                            benefits={[
+                                'Kvalitná plnofarebná tlač aj od 1 kusu',
+                                'Rýchle dodanie a flexibilita',
+                                'Technológie: UV, DTF, DTG, Latex',
+                                'Odolná tlač do interiéru aj exteriéru',
+                            ]}
+                            color="from-violet-600 to-indigo-600"
+                            delay={0.1}
+                            link="/sluzby/digitalna-tlac"
+                        />
+
+                        <ServiceItem
+                            icon={Zap}
+                            title="Gravírovanie Laserom"
+                            description="Presné a trvalé označenie predmetov bezkontaktnou metódou pre elegantný a nezmazateľný výsledok."
+                            benefits={[
+                                'Vhodné pre drevo, sklo, kožu, gumu, kov',
+                                'Extrémna presnosť a detailnosť',
+                                'Odolné a nezmazateľné značenie',
+                                'Možnosť rezania materiálov',
+                            ]}
+                            color="from-violet-600 to-indigo-600"
+                            delay={0.2}
+                            link="/sluzby/gravirovanie-laserom"
+                        />
+
+                        <ServiceItem
+                            icon={Scissors}
+                            title="Rezaná Reklama"
+                            description="Presné vyrezávanie tvarov z fólií pre polepy áut, výkladov, reklamných tabúľ a potlač textilu."
+                            benefits={[
+                                'Široká škála farieb a typov fólií',
+                                'Vysoká trvácnosť v exteriéri',
+                                'Rezacia šírka až do 160 cm',
+                                'Presný orez samolepiek',
+                            ]}
+                            color="from-violet-600 to-indigo-600"
+                            delay={0.3}
+                            link="/sluzby/rezana-reklama"
+                        />
+
+                        <ServiceItem
+                            icon={PaintBucket}
+                            title="Sieťotlač"
+                            description="Tradičná technológia pre vysoko odolnú potlač textilu a reklamných predmetov, ideálna pre väčšie série."
+                            benefits={[
+                                'Vysoká odolnosť voči praniu',
+                                'Výhodná cena pri väčších nákladoch',
+                                'Špeciálne efekty (zlatá, 3D, reflexná)',
+                                'Verná reprodukcia Pantone farieb',
+                            ]}
+                            color="from-violet-600 to-indigo-600"
+                            delay={0.4}
+                            link="/sluzby/sietotlac"
+                        />
+                    </div>
+                </div>
+            </section>
+
             {/* CTA Section */}
             <section className="py-24 bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 text-white relative overflow-hidden">
                 <div className="absolute inset-0 opacity-10">
@@ -477,7 +583,7 @@ export const ServicesPage: React.FC = () => {
                         </Link>
                     </motion.div>
                 </div>
-            </section>
-        </div>
+            </section >
+        </div >
     );
 };
