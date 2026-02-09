@@ -18,6 +18,10 @@ import { GrafickyDizajnPage } from './pages/services/GrafickyDizajn';
 import { FotografiaPage } from './pages/services/Fotografia';
 import { FiremneTlacovinyPage } from './pages/services/FiremneTlacoviny';
 import { VelkoformatovaTlacPage } from './pages/services/VelkoformartovaTlac';
+import { DigitalnaTlacPage } from './pages/technologies/DigitalnaTlacPage';
+import { GravirovanieLaseromPage } from './pages/technologies/GravirovanieLaseromPage';
+import { RezanaReklamaPage } from './pages/technologies/RezanaReklamaPage';
+import { SietotlacPage } from './pages/technologies/SietotlacPage';
 import { NalepkyEtiketyPage } from './pages/services/NalepkyEtikety';
 import { PotlacTextiluPage } from './pages/services/PotlacTextilu';
 import { ReklamneTabulePage } from './pages/services/ReklamneTabule';
@@ -50,6 +54,10 @@ function App() {
             {/* Service Detail Pages - TLAČ */}
             <Route path="/sluzby/firemne-tlacoviny" element={<FiremneTlacovinyPage />} />
             <Route path="/sluzby/velkoformatova-tlac" element={<VelkoformatovaTlacPage />} />
+            <Route path="/sluzby/digitalna-tlac" element={<DigitalnaTlacPage />} />
+            <Route path="/sluzby/gravirovanie-laserom" element={<GravirovanieLaseromPage />} />
+            <Route path="/sluzby/rezana-reklama" element={<RezanaReklamaPage />} />
+            <Route path="/sluzby/sietotlac" element={<SietotlacPage />} />
             <Route path="/sluzby/nalepky-etikety" element={<NalepkyEtiketyPage />} />
             <Route path="/sluzby/potlac-textilu" element={<PotlacTextiluPage />} />
             <Route path="/sluzby/reklamne-tabule" element={<ReklamneTabulePage />} />

@@ -157,6 +157,7 @@ export const FiremneTlacovinyPage: React.FC = () => {
                         </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {[
+                                { name: 'Katalógy (10 ks)', price: '80€' },
                                 { name: 'Hlavičkový papier A4 (100 ks)', price: '40€' },
                                 { name: 'Hlavičkový papier A4 (500 ks)', price: '120€' },
                                 { name: 'Obálky (100 ks)', price: '50€' },

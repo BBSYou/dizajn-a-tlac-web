@@ -11,9 +11,9 @@ import { FAQ } from '../components/sections/FAQ';
 import { CheckCircle2 } from 'lucide-react';
 import heroBg from '../assets/images/hero-bg.png';
 import serviceDesign from '../assets/images/service-design.png';
-import servicePrint from '../assets/images/service-print.png';
+import servicePrint from '../assets/images/service-print-photo.jpg';
 import serviceMarketing from '../assets/images/service-marketing.png';
-import serviceShop from '../assets/images/service-shop.png';
+import serviceShop from '../assets/images/service-shop.jpg';
 
 export const HomePage: React.FC = () => {
     const heroRef = useRef(null);
@@ -144,7 +144,7 @@ export const HomePage: React.FC = () => {
                         >
                             <ServiceCard
                                 title="Tlač"
-                                description="Firemné tlačoviny, veľkoformátová tlač, nálepky, potlač textilu a reklamné tabule."
+                                description="Firemné tlačoviny, katalógy, veľkoformátová tlač, nálepky a reklamné tabule."
                                 imageSrc={servicePrint}
                                 link="/sluzby#tlac"
                                 color="orange"
